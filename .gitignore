@@ -1,0 +1,14 @@
+# build output
+*.o
+*.d
+*.so
+test/build/
+
+# bench and poll captures
+captures/
+
+# The owner's own deploy path and site notes. They stay on the owner's PC and
+# are not part of the published plugin: FPP installs it from the Plugin Manager.
+tools/deploy-board.ps1
+tools/board-install.sh
+docs/BROKER-ACCESS.md

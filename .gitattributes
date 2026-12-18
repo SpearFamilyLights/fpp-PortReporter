@@ -1,0 +1,4 @@
+# The board is Linux: shell scripts, makefiles and sources must keep LF line
+# endings even when the repository is checked out on Windows.
+* text=auto eol=lf
+*.png binary

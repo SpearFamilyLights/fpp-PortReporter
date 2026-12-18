@@ -1,0 +1,51 @@
+{
+	"repoName": "fpp-PortReporter",
+	"name": "Port Reporter",
+	"author": "Spear Family Lights",
+	"description": "For capes with a current sensor on each pixel string port. Once a second it sends each port's measured current, next to the summed colour levels FPP is sending to that port, to the MQTT broker set up in FPP, together with the port layout and a list of the box's sequence files, so a program on your network can spot a string that draws the wrong current for what it is showing.",
+	"homeURL": "https://github.com/SpearFamilyLights/fpp-PortReporter",
+	"srcURL": "https://github.com/SpearFamilyLights/fpp-PortReporter.git",
+	"bugURL": "https://github.com/SpearFamilyLights/fpp-PortReporter/issues",
+	"iconURL": "https://raw.githubusercontent.com/SpearFamilyLights/fpp-PortReporter/main/icon.png",
+	"documentation": "https://github.com/SpearFamilyLights/fpp-PortReporter/blob/main/docs/MQTT-CONTRACT.md",
+	"allowUpdates": 1,
+	"releaseNotesStyle": "gitHistory",
+	"versions": [
+		{
+			"minFPPVersion": "10.4",
+			"maxFPPVersion": "0",
+			"branch": "main",
+			"sha": "",
+			"platforms": [ "BeagleBone 64" ]
+		}
+	],
+	"privacy": {
+		"summary": "Sends each string port's current, the colour levels FPP is showing, the port layout and the names of this box's sequence files to the MQTT broker set up in FPP. Nothing about people is collected.",
+		"sends": [
+			{
+				"to": "http://your MQTT broker (the one set in FPP)",
+				"what": "each string port's current, colour sums, on and fuse state, and the board id you enter",
+				"why": "so a program on your network can spot a faulty string",
+				"alwaysOn": false
+			},
+			{
+				"to": "http://your MQTT broker (the one set in FPP)",
+				"what": "pixel counts per port, FPP version, cape name, sensor group count and this plugin's timings",
+				"why": "so the receiver knows what each port drives and how the readings were taken",
+				"alwaysOn": false
+			},
+			{
+				"to": "http://your MQTT broker (the one set in FPP)",
+				"what": "name, size, time and render id of each sequence file on the box, and which file and frame is playing",
+				"why": "so the receiver can compare the readings with the sequence file itself",
+				"alwaysOn": false
+			}
+		],
+		"collects": [],
+		"sensors": [],
+		"remoteAccess": "none",
+		"systemChanges": [],
+		"closedCode": false,
+		"other": "The only identity sent is the board id you type in; nothing is sent until you have typed one. To build its messages the plugin reads FPP's pixel string and output processor configuration and, in the box's own sequence folder, each file's name, size, date and first 32 bytes; it writes to none of them. On capes whose current sensors are multiplexed it chooses which sensor group is read while it runs and hands that back to FPP when it stops. The broker keeps the port layout and file list messages (retained); switching the plugin off or uninstalling it clears them while the box is connected to the broker. Uninstalling removes the settings file config/plugin.fpp-PortReporter; a Reinstall keeps it."
+	}
+}
